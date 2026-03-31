@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIFT RUN × CREW 01126 — Ranking</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh;}
+  .app{max-width:720px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+  .brand-header{display:flex;gap:10px;margin-bottom:1.5rem;}
+  .brand-pill{flex:1;padding:12px 16px;border-radius:12px;border:1px solid #e0e0e0;cursor:pointer;transition:all .15s;background:#fff;}
+  .brand-pill.sr.active{background:#1a1a1a;border-color:#1a1a1a;}
+  .brand-pill.cr.active{background:#534AB7;border-color:#534AB7;}
+  .bp-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:#888;}
+  .bp-name{font-size:13px;font-weight:600;color:#1a1a1a;}
+  .brand-pill.sr.active .bp-label,.brand-pill.sr.active .bp-name,
+  .brand-pill.cr.active .bp-label,.brand-pill.cr.active .bp-name{color:#fff;}
+  .tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid #e0e0e0;background:#fff;border-radius:10px 10px 0 0;overflow:hidden;}
+  .tab{padding:10px 16px;font-size:13px;cursor:pointer;border:none;background:none;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;}
+  .tab.active{color:#1a1a1a;font-weight:600;}
+  .tab.sr-active{border-bottom:2px solid #1a1a1a;color:#1a1a1a;}
+  .tab.cr-active{border-bottom:2px solid #534AB7;color:#534AB7;}
+  .section{display:none;}.section.active{display:block;}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem;}
+  .metric{background:#fff;border-radius:10px;padding:14px;border:1px solid #e8e8e8;}
+  .metric-label{font-size:11px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
+  .metric-value{font-size:22px;font-weight:700;color:#1a1a1a;}
+  .card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;}
+  .card-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.04em;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;color:#888;font-weight:500;padding:5px 8px;border-bottom:1px solid #f0f0f0;font-size:11px;text-transform:uppercase;letter-spacing:.04em;}
+  td{padding:9px 8px;border-bottom:1px solid #f5f5f5;color:#1a1a1a;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#fafafa;}
+  .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;}
+  .rank-1{background:#FAC775;color:#412402;}
+  .rank-2{background:#D3D1C7;color:#2C2C2A;}
+  .rank-3{background:#F5C4B3;color:#4A1B0C;}
+  .rank-n{background:#f0f0f0;color:#888;}
+  .pts{font-weight:700;}
+  .elo-badge{font-size:11px;padding:2px 8px;border-radius:8px;font-weight:700;}
+  .tier-s{background:#EEEDFE;color:#3C3489;}
+  .tier-a{background:#E1F5EE;color:#085041;}
+  .tier-b{background:#E6F1FB;color:#0C447C;}
+  .tier-c{background:#FAEEDA;color:#633806;}
+  label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;}
+  input,select{width:100%;height:36px;padding:0 10px;font-size:13px;border:1px solid #e0e0e0;border-radius:8px;background:#fff;color:#1a1a1a;outline:none;}
+  input:focus,select:focus{border-color:#1a1a1a;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .form-full{grid-column:1/-1;}
+  .btn{border:none;border-radius:8px;padding:10px 18px;font-size:13px;cursor:pointer;width:100%;margin-top:4px;font-weight:600;}
+  .btn-dark{background:#1a1a1a;color:#fff;}
+  .btn-dark:hover{background:#333;}
+  .btn-purple{background:#534AB7;color:#fff;}
+  .btn-purple:hover{background:#3C3489;}
+  .btn-sm{background:none;border:1px solid #e0e0e0;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;color:#888;}
+  .btn-sm:hover{background:#fff0f0;color:#c0392b;border-color:#c0392b;}
+  .btn-save{background:none;border:1px solid #e0e0e0;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;color:#1a1a1a;font-weight:600;}
+  .btn-save:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+  .week-launcher{border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+  .week-launcher-header{padding:12px 16px;background:#f8f8f8;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e0e0;}
+  .week-row{display:grid;grid-template-columns:1fr 100px 40px;gap:8px;align-items:center;padding:8px 16px;border-bottom:1px solid #f5f5f5;}
+  .week-row:last-child{border-bottom:none;}
+  .week-row:hover{background:#fafafa;}
+  .week-name{font-size:13px;color:#1a1a1a;}
+  .week-pts-input{height:32px;font-size:13px;text-align:center;padding:0 6px;}
+  .chart-wrap{position:relative;width:100%;height:220px;}
+  .empty{color:#aaa;font-size:13px;text-align:center;padding:2rem;}
+  .notice{font-size:12px;color:#888;padding:6px 0 10px;}
+  .duel-history-row td{font-size:12px;}
+  @media(max-width:480px){
+    .form-grid{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(3,1fr);}
+    .metric-value{font-size:18px;}
+    .tab{padding:10px 10px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="brand-header">
+  <div class="brand-pill sr active" id="pill-sr" onclick="switchBrand('sr')">
+    <div class="bp-label">Ranking aberto</div>
+    <div class="bp-name">VEJA SHIFT RUN 26</div>
+  </div>
+  <div class="brand-pill cr" id="pill-cr" onclick="switchBrand('cr')">
+    <div class="bp-label">Ranking fechado</div>
+    <div class="bp-name">CREW 01126</div>
+  </div>
+</div>
+
+<!-- SHIFT RUN TABS -->
+<div id="sr-nav" class="tabs">
+  <button class="tab active sr-active" onclick="switchTab('sr','dash')">Dashboard</button>
+  <button class="tab" onclick="switchTab('sr','ranking')">Ranking</button>
+  <button class="tab" onclick="switchTab('sr','lancar')">Lançar semana</button>
+  <button class="tab" onclick="switchTab('sr','atletas')">Atletas</button>
+</div>
+<div id="sr-sections">
+  <div id="sr-dash" class="section active">
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Participantes</div><div class="metric-value" id="sr-m-total">0</div></div>
+      <div class="metric"><div class="metric-label">Semanas</div><div class="metric-value" id="sr-m-weeks">0</div></div>
+      <div class="metric"><div class="metric-label">Líder</div><div class="metric-value" id="sr-m-leader" style="font-size:15px;line-height:1.3;">—</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top 10 — VEJA SHIFT RUN 26</div>
+      <table><thead><tr><th>#</th><th>Atleta</th><th>Pontos</th><th>Semanas</th></tr></thead>
+      <tbody id="sr-top10"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-title">Pontuação acumulada (top 8)</div>
+      <div class="chart-wrap"><canvas id="sr-chart"></canvas></div>
+    </div>
+  </div>
+  <div id="sr-ranking" class="section">
+    <div class="card">
+      <div class="card-title">Ranking completo</div>
+      <table><thead><tr><th>#</th><th>Atleta</th><th>Pontos</th><th>Semanas</th><th></th></tr></thead>
+      <tbody id="sr-full-table"></tbody></table>
+    </div>
+  </div>
+  <div id="sr-lancar" class="section">
+    <div class="card">
+      <div class="card-title">Selecionar semana</div>
+      <div class="form-grid">
+        <div><label>Semana existente</label>
+          <select id="sr-week-sel" onchange="renderWeekLauncher()">
+            <option value="">-- selecione --</option>
+          </select>
+        </div>
+        <div><label>Criar nova semana</label>
+          <input type="text" id="sr-week-new" placeholder="Ex: Semana 01 — 05/04">
+        </div>
+      </div>
+      <button class="btn btn-dark" onclick="createWeek()">Criar semana</button>
+    </div>
+    <div id="sr-week-launcher-wrap"></div>
+  </div>
+  <div id="sr-atletas" class="section">
+    <div class="card">
+      <div class="card-title">Adicionar atleta</div>
+      <div class="form-grid">
+        <div class="form-full"><label>Nome completo</label><input type="text" id="sr-new-name" placeholder="Nome do atleta"></div>
+      </div>
+      <button class="btn btn-dark" onclick="addSRPerson()">Adicionar atleta</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Lista de atletas</div>
+      <table><thead><tr><th>Atleta</th><th>Pontos</th><th></th></tr></thead>
+      <tbody id="sr-atletas-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- CREW TABS -->
+<div id="cr-nav" class="tabs" style="display:none;">
+  <button class="tab active cr-active" onclick="switchTab('cr','dash')">Dashboard</button>
+  <button class="tab" onclick="switchTab('cr','ranking')">Ranking ELO</button>
+  <button class="tab" onclick="switchTab('cr','duelo')">Registrar duelo</button>
+  <button class="tab" onclick="switchTab('cr','membros')">Membros</button>
+</div>
+<div id="cr-sections" style="display:none;">
+  <div id="cr-dash" class="section active">
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Membros</div><div class="metric-value" id="cr-m-total">0</div></div>
+      <div class="metric"><div class="metric-label">Duelos</div><div class="metric-value" id="cr-m-duels">0</div></div>
+      <div class="metric"><div class="metric-label">Líder</div><div class="metric-value" id="cr-m-leader" style="font-size:15px;line-height:1.3;">—</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top 5 — CREW 01126</div>
+      <table><thead><tr><th>#</th><th>Membro</th><th>ELO</th><th>Tier</th><th>V</th><th>D</th></tr></thead>
+      <tbody id="cr-top5"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-title">ELO dos membros</div>
+      <div class="chart-wrap"><canvas id="cr-chart"></canvas></div>
+    </div>
+  </div>
+  <div id="cr-ranking" class="section">
+    <div class="card">
+      <div class="card-title">Ranking ELO completo</div>
+      <table><thead><tr><th>#</th><th>Membro</th><th>ELO</th><th>Tier</th><th>V</th><th>D</th><th></th></tr></thead>
+      <tbody id="cr-full-table"></tbody></table>
+    </div>
+  </div>
+  <div id="cr-duelo" class="section">
+    <div class="card">
+      <div class="card-title">Registrar confronto direto</div>
+      <div class="notice">Os pontos ELO são calculados automaticamente após cada duelo.</div>
+      <div class="form-grid">
+        <div><label>Vencedor</label><select id="cr-duel-w"><option value="">-- selecione --</option></select></div>
+        <div><label>Perdedor</label><select id="cr-duel-l"><option value="">-- selecione --</option></select></div>
+      </div>
+      <button class="btn btn-purple" onclick="registerDuel()">Registrar duelo</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Histórico de duelos</div>
+      <table><thead><tr><th>Vencedor</th><th>Perdedor</th><th>Data</th></tr></thead>
+      <tbody id="cr-duel-history"></tbody></table>
+    </div>
+  </div>
+  <div id="cr-membros" class="section">
+    <div class="card">
+      <div class="card-title">Adicionar membro</div>
+      <div class="form-grid">
+        <div class="form-full"><label>Nome completo</label><input type="text" id="cr-new-name" placeholder="Nome do membro"></div>
+      </div>
+      <button class="btn btn-purple" onclick="addCRPerson()">Adicionar membro</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Membros do crew (máx. 16)</div>
+      <table><thead><tr><th>Membro</th><th>ELO</th><th></th></tr></thead>
+      <tbody id="cr-membros-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let brand='sr';
+let state={sr:{people:[],weeks:[],scores:{}},cr:{people:[],duels:[]}};
+
+function save(){try{localStorage.setItem('shiftrun_v2',JSON.stringify(state));}catch(e){}}
+function load(){try{const d=localStorage.getItem('shiftrun_v2');if(d)state=JSON.parse(d);}catch(e){}render();}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+
+function switchBrand(b){
+  brand=b;
+  document.getElementById('pill-sr').className='brand-pill sr'+(b==='sr'?' active':'');
+  document.getElementById('pill-cr').className='brand-pill cr'+(b==='cr'?' active':'');
+  document.getElementById('sr-nav').style.display=b==='sr'?'flex':'none';
+  document.getElementById('sr-sections').style.display=b==='sr'?'block':'none';
+  document.getElementById('cr-nav').style.display=b==='cr'?'flex':'none';
+  document.getElementById('cr-sections').style.display=b==='cr'?'block':'none';
+}
+
+function switchTab(b,t){
+  const nav=document.getElementById(b+'-nav');
+  const srTabs=['dash','ranking','lancar','atletas'];
+  const crTabs=['dash','ranking','duelo','membros'];
+  const tabs=b==='sr'?srTabs:crTabs;
+  nav.querySelectorAll('.tab').forEach((el,i)=>{
+    el.className='tab'+(tabs[i]===t?' active '+b+'-active':'');
+  });
+  const secs=document.getElementById(b+'-sections');
+  secs.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(b+'-'+t).classList.add('active');
+  if(b==='sr'&&t==='lancar') renderWeekLauncher();
+}
+
+function calcSR(){
+  return state.sr.people.map(p=>{
+    let total=0,weeks=0;
+    state.sr.weeks.forEach(w=>{
+      const sc=(state.sr.scores[w.id]||{})[p.id];
+      if(sc!==undefined&&sc!==null&&sc!==''){total+=Number(sc)||0;weeks++;}
+    });
+    return{...p,total,weeks};
+  }).sort((a,b)=>b.total-a.total);
+}
+
+function calcCR(){
+  let elos={},wins={},losses={};
+  state.cr.people.forEach(p=>{elos[p.id]=1000;wins[p.id]=0;losses[p.id]=0;});
+  state.cr.duels.forEach(d=>{
+    if(elos[d.winner]===undefined||elos[d.loser]===undefined)return;
+    const ra=elos[d.winner],rb=elos[d.loser];
+    const ea=1/(1+Math.pow(10,(rb-ra)/400));
+    elos[d.winner]=Math.round(ra+32*(1-ea));
+    elos[d.loser]=Math.round(rb+32*(0-(1-ea)));
+    wins[d.winner]++;losses[d.loser]++;
+  });
+  return state.cr.people.map(p=>({...p,elo:elos[p.id]||1000,wins:wins[p.id]||0,losses:losses[p.id]||0})).sort((a,b)=>b.elo-a.elo);
+}
+
+function tier(elo){if(elo>=1100)return{l:'S',c:'tier-s'};if(elo>=1050)return{l:'A',c:'tier-a'};if(elo>=1000)return{l:'B',c:'tier-b'};return{l:'C',c:'tier-c'};}
+function badge(i){const n=i+1;const c=n===1?'rank-1':n===2?'rank-2':n===3?'rank-3':'rank-n';return`<span class="rank-badge ${c}">${n}</span>`;}
+
+let srChart=null,crChart=null;
+
+function render(){
+  const sr=calcSR();const cr=calcCR();
+  document.getElementById('sr-m-total').textContent=sr.length;
+  document.getElementById('sr-m-weeks').textContent=state.sr.weeks.length;
+  document.getElementById('sr-m-leader').textContent=sr[0]?sr[0].name.split(' ')[0]:'—';
+  const st10=document.getElementById('sr-top10');
+  st10.innerHTML=sr.length?sr.slice(0,10).map((p,i)=>`<tr><td>${badge(i)}</td><td>${p.name}</td><td class="pts">${p.total}</td><td>${p.weeks}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Sem dados ainda.</td></tr>';
+  const sft=document.getElementById('sr-full-table');
+  sft.innerHTML=sr.length?sr.map((p,i)=>`<tr><td>${badge(i)}</td><td>${p.name}</td><td class="pts">${p.total}</td><td>${p.weeks}</td><td><button class="btn-sm" onclick="removeSR('${p.id}')">✕</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nenhum atleta.</td></tr>';
+  const sat=document.getElementById('sr-atletas-table');
+  sat.innerHTML=sr.length?sr.map(p=>`<tr><td>${p.name}</td><td class="pts">${p.total}</td><td><button class="btn-sm" onclick="removeSR('${p.id}')">✕</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nenhum atleta.</td></tr>';
+  const ws=document.getElementById('sr-week-sel');const curW=ws.value;
+  ws.innerHTML='<option value="">-- selecione --</option>'+state.sr.weeks.map(w=>`<option value="${w.id}">${w.name}</option>`).join('');
+  if(curW)ws.value=curW;
+  if(srChart){srChart.destroy();srChart=null;}
+  const top8=sr.slice(0,8);
+  if(top8.length){srChart=new Chart(document.getElementById('sr-chart'),{type:'bar',data:{labels:top8.map(p=>p.name.split(' ')[0]),datasets:[{label:'Pontos',data:top8.map(p=>p.total),backgroundColor:'#1a1a1a',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false}}}}});}
+  document.getElementById('cr-m-total').textContent=cr.length;
+  document.getElementById('cr-m-duels').textContent=state.cr.duels.length;
+  document.getElementById('cr-m-leader').textContent=cr[0]?cr[0].name.split(' ')[0]:'—';
+  const ct5=document.getElementById('cr-top5');
+  ct5.innerHTML=cr.length?cr.slice(0,5).map((p,i)=>{const t=tier(p.elo);return`<tr><td>${badge(i)}</td><td>${p.name}</td><td class="pts">${p.elo}</td><td><span class="elo-badge ${t.c}">${t.l}</span></td><td>${p.wins}</td><td>${p.losses}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">Sem dados ainda.</td></tr>';
+  const cft=document.getElementById('cr-full-table');
+  cft.innerHTML=cr.length?cr.map((p,i)=>{const t=tier(p.elo);return`<tr><td>${badge(i)}</td><td>${p.name}</td><td class="pts">${p.elo}</td><td><span class="elo-badge ${t.c}">${t.l}</span></td><td>${p.wins}</td><td>${p.losses}</td><td><button class="btn-sm" onclick="removeCR('${p.id}')">✕</button></td></tr>`;}).join(''):'<tr><td colspan="7" class="empty">Nenhum membro.</td></tr>';
+  const cmt=document.getElementById('cr-membros-table');
+  cmt.innerHTML=cr.length?cr.map(p=>`<tr><td>${p.name}</td><td class="pts">${p.elo}</td><td><button class="btn-sm" onclick="removeCR('${p.id}')">✕</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nenhum membro.</td></tr>';
+  ['cr-duel-w','cr-duel-l'].forEach(id=>{const s=document.getElementById(id);const cur=s.value;s.innerHTML='<option value="">-- selecione --</option>'+cr.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');if(cur)s.value=cur;});
+  const cdh=document.getElementById('cr-duel-history');
+  const map={};state.cr.people.forEach(p=>map[p.id]=p.name);
+  const drev=[...state.cr.duels].reverse();
+  cdh.innerHTML=drev.length?drev.slice(0,20).map(d=>`<tr class="duel-history-row"><td>${map[d.winner]||'?'}</td><td>${map[d.loser]||'?'}</td><td style="color:#aaa;">${d.date?d.date.slice(0,10):''}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nenhum duelo.</td></tr>';
+  if(crChart){crChart.destroy();crChart=null;}
+  if(cr.length){const colors=cr.map(p=>{const t=tier(p.elo);return t.l==='S'?'#534AB7':t.l==='A'?'#1D9E75':t.l==='B'?'#378ADD':'#BA7517';});crChart=new Chart(document.getElementById('cr-chart'),{type:'bar',data:{labels:cr.map(p=>p.name.split(' ')[0]),datasets:[{label:'ELO',data:cr.map(p=>p.elo),backgroundColor:colors,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:900,grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false}}}}});}
+}
+
+function renderWeekLauncher(){
+  const wid=document.getElementById('sr-week-sel').value;
+  const wrap=document.getElementById('sr-week-launcher-wrap');
+  if(!wid){wrap.innerHTML='';return;}
+  const week=state.sr.weeks.find(w=>w.id===wid);
+  if(!week){wrap.innerHTML='';return;}
+  if(!state.sr.scores[wid])state.sr.scores[wid]={};
+  const people=state.sr.people;
+  if(!people.length){wrap.innerHTML='<div class="card"><div class="empty">Cadastre atletas primeiro na aba Atletas.</div></div>';return;}
+  let html=`<div class="week-launcher"><div class="week-launcher-header"><span style="font-size:13px;font-weight:600;">${week.name}</span><button class="btn-save" onclick="saveWeekScores('${wid}')">Salvar tudo</button></div>`;
+  people.forEach(p=>{
+    const sc=(state.sr.scores[wid]||{})[p.id];
+    html+=`<div class="week-row"><div class="week-name">${p.name}</div><input class="week-pts-input" type="number" min="0" id="wsc-${p.id}" placeholder="0" value="${sc!==undefined&&sc!==''?sc:''}"><span style="font-size:11px;color:#aaa;">pts</span></div>`;
+  });
+  html+='</div>';
+  wrap.innerHTML=html;
+}
+
+function saveWeekScores(wid){
+  if(!state.sr.scores[wid])state.sr.scores[wid]={};
+  state.sr.people.forEach(p=>{
+    const el=document.getElementById('wsc-'+p.id);
+    if(el&&el.value!=='')state.sr.scores[wid][p.id]=Number(el.value);
+    else if(el&&el.value==='')delete state.sr.scores[wid][p.id];
+  });
+  save();render();
+  const btn=document.querySelector(`[onclick="saveWeekScores('${wid}')"]`);
+  if(btn){btn.textContent='Salvo ✓';btn.style.color='#1D9E75';setTimeout(()=>{btn.textContent='Salvar tudo';btn.style.color='';},2000);}
+}
+
+function createWeek(){
+  const name=document.getElementById('sr-week-new').value.trim();
+  if(!name)return alert('Informe o nome da semana.');
+  const w={id:uid(),name};
+  state.sr.weeks.push(w);
+  document.getElementById('sr-week-new').value='';
+  save();render();
+  document.getElementById('sr-week-sel').value=w.id;
+  renderWeekLauncher();
+}
+
+function addSRPerson(){
+  const name=document.getElementById('sr-new-name').value.trim();
+  if(!name)return alert('Informe o nome do atleta.');
+  state.sr.people.push({id:uid(),name});
+  document.getElementById('sr-new-name').value='';
+  save();render();
+}
+
+function removeSR(id){
+  if(!confirm('Remover este atleta e todos os seus pontos?'))return;
+  state.sr.people=state.sr.people.filter(p=>p.id!==id);
+  Object.keys(state.sr.scores).forEach(wid=>{delete state.sr.scores[wid][id];});
+  save();render();
+}
+
+function addCRPerson(){
+  const name=document.getElementById('cr-new-name').value.trim();
+  if(!name)return alert('Informe o nome do membro.');
+  if(state.cr.people.length>=16)return alert('O crew já tem 16 membros.');
+  state.cr.people.push({id:uid(),name});
+  document.getElementById('cr-new-name').value='';
+  save();render();
+}
+
+function removeCR(id){
+  if(!confirm('Remover este membro e todos os seus duelos?'))return;
+  state.cr.people=state.cr.people.filter(p=>p.id!==id);
+  state.cr.duels=state.cr.duels.filter(d=>d.winner!==id&&d.loser!==id);
+  save();render();
+}
+
+function registerDuel(){
+  const w=document.getElementById('cr-duel-w').value;
+  const l=document.getElementById('cr-duel-l').value;
+  if(!w||!l)return alert('Selecione os dois participantes.');
+  if(w===l)return alert('Selecione pessoas diferentes.');
+  state.cr.duels.push({id:uid(),winner:w,loser:l,date:new Date().toISOString()});
+  save();render();
+}
+
+load();
+</script>
+</body>
+</html>
